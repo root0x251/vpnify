@@ -1076,7 +1076,11 @@ services:
           memory: 64M
     networks:
       - proxy-net
-
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "3"
 networks:
   proxy-net:
     external: true
